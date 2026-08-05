@@ -1,3 +1,4 @@
+fd_binary_name = "fdfind"
 vim.opt_global.list = true
 vim.opt_global.listchars = { tab = '▸ ', trail = '·', nbsp = '␣' }
 vim.opt.number = true

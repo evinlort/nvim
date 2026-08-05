@@ -4,6 +4,7 @@ vim.g.loaded_netrwPlugin = 1
 
 require("core.options")
 require("core.leader")
+require("core.keymaps")
 require("core.autocmds")
 require("core.diagnostic_config")
 require("core.lazy")
