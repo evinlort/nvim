@@ -1,8 +1,9 @@
 return {
-  { "nvim-lua/plenary.nvim" },
+  -- 15-07-26 - { "nvim-lua/plenary.nvim" },
   -- Telescope: поиск
   { "nvim-telescope/telescope.nvim",
-    tag = "0.1.8",  -- Версия (Lua: tag string)
+    -- 15-07-26 - tag = "0.1.8",  -- Версия (Lua: tag string)
+    version = "v0.2.1",
     dependencies = { "jmacadie/telescope-hierarchy.nvim" },
     cmd = { "Telescope", "AstGrep", "AstGrepSymbol", "AstGrepSymbolPrompt" },
     keys = {

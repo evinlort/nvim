@@ -5,3 +5,15 @@ vim.opt.number = true
 vim.opt.switchbuf = "usetab,newtab"
 vim.opt.mouse = "a"
 vim.opt.tags = './tags,tags;' .. vim.fn.stdpath('cache') .. '/tags' -- Указываем путь к файлу тегов
+
+vim.opt.sessionoptions = {
+  "blank",
+  "buffers",
+  "curdir",
+  "folds",
+  "help",
+  "tabpages",
+  "winsize",
+  "winpos",
+  "localoptions",
+}

@@ -1,6 +1,7 @@
 local plugins = {}
 
 vim.list_extend(plugins, require("plugins.editing"))
+vim.list_extend(plugins, require("plugins.session"))
 vim.list_extend(plugins, require("plugins.mason"))
 vim.list_extend(plugins, require("plugins.lsp_servers"))
 vim.list_extend(plugins, require("plugins.completion"))

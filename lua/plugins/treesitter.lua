@@ -1,9 +1,12 @@
 return {
-  -- Treesitter: подсветка
-  { "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",  -- Команда build (Lua: string)
-    config = function()
-      require("nvim-treesitter.configs").setup({ ensure_installed = { "python" } })
-    end,
-  },
+  "nvim-treesitter/nvim-treesitter",
+  branch = "master",
+  build = ":TSUpdate",
+  config = function()
+    require("nvim-treesitter.configs").setup({
+      ensure_installed = { "python", "lua", "bash", "json", "yaml", "markdown" },
+      highlight = { enable = true },
+      indent = { enable = true },
+    })
+  end,
 }
