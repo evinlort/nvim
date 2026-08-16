@@ -13,5 +13,9 @@ return {
       -- можно отключить latex если не нужен
       latex = { enabled = false },
     },
+    config = function(_, opts)
+      require("core.treesitter_compat").register_nvim_011_directives()
+      require("render-markdown").setup(opts)
+    end,
   },
 }
