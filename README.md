@@ -128,6 +128,7 @@ Start Neovim once to let `lazy.nvim` bootstrap itself. Then install plugins:
 
 - `lua/core/options.lua`: editor defaults such as `listchars`, line numbers, mouse, and tags path
 - `lua/core/leader.lua`: leader key setup
+- `lua/core/rtl.lua`: window-local Hebrew/RTL display commands and shortcuts
 - `lua/core/autocmds.lua`: search highlight cleanup and yank-to-clipboard behavior
 - `lua/core/diagnostic_config.lua`: global diagnostic window behavior
 - `lua/core/python_env.lua`: Python, IPython, and venv resolution
@@ -147,11 +148,47 @@ Plugin specs live under `lua/plugins/*.lua` and are aggregated by `lua/plugins/i
 2. disable `netrw`
 3. `core.options`
 4. `core.leader`
-5. `core.autocmds`
-6. `core.diagnostic_config`
-7. `core.lazy`
+5. `core.keymaps`
+6. `core.rtl` setup
+7. `core.autocmds`
+8. `core.diagnostic_config`
+9. `core.lazy`
 
 That means Python host resolution and `netrw` shutdown happen before plugin setup.
+
+## Hebrew / right-to-left text
+
+For a Hebrew document, run `:RTL` or press `\ur` (leader is `\`).
+Direction is selected explicitly per window; opening a Hebrew file does not
+automatically detect its language.
+
+| Command / shortcut | Action |
+| --- | --- |
+| `:RTL` | Display the current window right to left |
+| `:LTR` | Restore left-to-right display |
+| `:RTLToggle` / `\ur` | Toggle the current window's direction |
+| `:RTLSplit` / `\uR` | Open the same buffer in a new RTL split on the right |
+
+These commands change only the window's `rightleft` option. They preserve file
+contents, UTF-8 encoding, keyboard layout, and insertion order. The default
+`rightleftcmd=search` also displays `/` and `?` searches right to left in RTL
+windows. Direction belongs to the window, so use `:LTR` if you switch that
+window to a code file. Existing session support can save window-local options.
+
+Neovim's native RTL mode reverses the display of the whole line; it is not full
+Unicode bidirectional layout. English words and numbers within a Hebrew line
+also appear reversed. For mixed text, keep the original window LTR and use
+`:RTLSplit` to view/edit Hebrew alongside it. For fully correct mixed-direction
+layout, use a renderer with Unicode bidi support, such as a browser preview.
+See `:help rightleft` and `:help rileft.txt`, or the
+[Neovim RTL documentation](https://neovim.io/doc/user/rileft/).
+
+Continue using the OS Hebrew keyboard layout if it already works. Optionally,
+`:setlocal keymap=hebrew` enables Neovim's Israeli keyboard mapping; `Ctrl-^`
+toggles it in Insert mode. This input setting is separate from display direction.
+Do not enable `revins` to fix display: it changes the order of inserted text.
+Likewise, `termbidi` only declares that the terminal already handles bidi;
+it does not add a bidi renderer to Neovim.
 
 ## Python Workflow
 

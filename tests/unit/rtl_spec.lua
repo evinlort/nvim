@@ -1,0 +1,55 @@
+local subject = require("core.rtl")
+
+describe("core.rtl", function()
+  before_each(function()
+    subject.setup()
+    vim.cmd("only!")
+    vim.cmd("enew!")
+    vim.wo.rightleft = false
+  end)
+
+  after_each(function()
+    vim.cmd("only!")
+    vim.cmd("enew!")
+    vim.wo.rightleft = false
+  end)
+
+  it("changes only the selected window's direction", function()
+    local original = vim.api.nvim_get_current_win()
+    vim.cmd("vsplit")
+    vim.cmd("RTL")
+    assert.is_true(vim.wo.rightleft)
+    assert.is_false(vim.wo[original].rightleft)
+    vim.cmd("LTR")
+    assert.is_false(vim.wo.rightleft)
+  end)
+
+  it("opens an editable RTL view of the same buffer without changing the source window", function()
+    local original = vim.api.nvim_get_current_win()
+    local buffer = vim.api.nvim_get_current_buf()
+    vim.api.nvim_buf_set_lines(buffer, 0, -1, false, { "שלום עולם", "שורה שנייה" })
+    vim.api.nvim_win_set_cursor(original, { 2, 0 })
+    vim.cmd("RTLSplit")
+    assert.are.equal(2, #vim.api.nvim_list_wins())
+    assert.are.equal(buffer, vim.api.nvim_get_current_buf())
+    assert.is_true(vim.wo.rightleft)
+    assert.is_false(vim.wo[original].rightleft)
+    assert.are.same({ 2, 0 }, vim.api.nvim_win_get_cursor(0))
+    vim.api.nvim_set_current_line("עריכה")
+    assert.are.equal("עריכה", vim.api.nvim_buf_get_lines(buffer, 1, 2, false)[1])
+  end)
+
+  it("preserves logical Hebrew text, modification state and input settings when toggled", function()
+    local lines = { "שלום עולם", "עברית English 123", "שָׁלוֹם" }
+    vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
+    vim.bo.modified = false
+    local input = { vim.bo.keymap, vim.bo.iminsert, vim.o.revins, vim.o.encoding }
+    vim.cmd("RTLToggle")
+    assert.is_true(vim.wo.rightleft)
+    vim.cmd("RTLToggle")
+    assert.is_false(vim.wo.rightleft)
+    assert.are.same(lines, vim.api.nvim_buf_get_lines(0, 0, -1, false))
+    assert.is_false(vim.bo.modified)
+    assert.are.same(input, { vim.bo.keymap, vim.bo.iminsert, vim.o.revins, vim.o.encoding })
+  end)
+end)

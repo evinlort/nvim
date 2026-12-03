@@ -31,4 +31,10 @@ if vim.fn.exists(":AstGrep") ~= 2 then
   fail("AstGrep command is not registered")
 end
 
+for _, command in ipairs({ "RTL", "LTR", "RTLToggle", "RTLSplit" }) do
+  if vim.fn.exists(":" .. command) ~= 2 then
+    fail(command .. " command is not registered")
+  end
+end
+
 vim.cmd("quitall")
